@@ -39,7 +39,9 @@ struct MainTabView: View {
                 .tag(2)
             
             // Tab 4: Profile
-            ProfileView()
+            NavigationStack {
+                ProfileView()
+            }
                 .tabItem {
                     Label("Profile", systemImage: "person.fill")
                 }

@@ -61,8 +61,6 @@ final class QuestionService {
     
     /// Fetches questions by a specific user.
     func fetchQuestions(byAuthor authorId: String) async throws -> [Question] {
-        // whereField + orderBy often requires a composite index in Firestore.
-        // Query by authorId only and sort in memory to avoid profile failures.
         let snapshot = try await questionsRef
             .whereField("authorId", isEqualTo: authorId)
             .getDocuments()
@@ -82,6 +80,36 @@ final class QuestionService {
 
         let questions = snapshot.documents.compactMap { try? $0.data(as: Question.self) }
         return questions.sorted { $0.createdAt > $1.createdAt }
+    }
+
+    /// Fetches newest questions from the users that `userId` follows.
+    /// Firestore `in` queries support up to 10 values, so we chunk IDs.
+    func fetchQuestionsFromFollowing(userId: String, limit: Int = 50) async throws -> [Question] {
+        let followingSnapshot = try await db.collection("users")
+            .document(userId)
+            .collection("following")
+            .getDocuments()
+
+        let authorIds = followingSnapshot.documents.map { $0.documentID }
+        guard !authorIds.isEmpty else { return [] }
+
+        var allQuestions: [Question] = []
+        let chunks = stride(from: 0, to: authorIds.count, by: 10).map {
+            Array(authorIds[$0..<min($0 + 10, authorIds.count)])
+        }
+
+        for ids in chunks {
+            let snapshot = try await questionsRef
+                .whereField("authorId", in: ids)
+                .limit(to: limit)
+                .getDocuments()
+            allQuestions.append(contentsOf: snapshot.documents.compactMap { try? $0.data(as: Question.self) })
+        }
+
+        return allQuestions
+            .sorted { $0.createdAt > $1.createdAt }
+            .prefix(limit)
+            .map { $0 }
     }
     
     // MARK: - Single Fetch

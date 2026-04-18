@@ -8,10 +8,6 @@
 
 import SwiftUI
 
-private struct TagRoute: Hashable {
-    let tag: String
-}
-
 struct QuestionDetailView: View {
     @EnvironmentObject private var authVM: AuthViewModel
     @StateObject private var vm: QuestionDetailViewModel
@@ -85,9 +81,6 @@ struct QuestionDetailView: View {
         }
         .navigationTitle("Question")
         .navigationBarTitleDisplayMode(.inline)
-        .navigationDestination(for: TagRoute.self) { route in
-            TagQuestionsView(tag: route.tag)
-        }
         .toolbar {
             // Show edit/delete if the question belongs to the current user
             if vm.question.authorId == authVM.appUser?.id {
@@ -171,7 +164,9 @@ struct QuestionDetailView: View {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 6) {
                             ForEach(vm.question.tags, id: \.self) { tag in
-                                NavigationLink(value: TagRoute(tag: tag)) {
+                                NavigationLink {
+                                    TagQuestionsView(tag: tag)
+                                } label: {
                                     TagPill(text: tag)
                                 }
                                 .buttonStyle(.plain)
@@ -181,7 +176,12 @@ struct QuestionDetailView: View {
                 }
                 
                 HStack(spacing: 12) {
-                    Label(vm.question.authorUsername, systemImage: "person.fill")
+                    NavigationLink {
+                        ProfileView(userId: vm.question.authorId)
+                    } label: {
+                        Label(vm.question.authorUsername, systemImage: "person.fill")
+                    }
+                    .buttonStyle(.plain)
                     Label(vm.question.createdAt.relativeString, systemImage: "clock")
                     if let updated = vm.question.updatedAt {
                         Label("edited \(updated.relativeString)", systemImage: "pencil")

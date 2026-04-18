@@ -7,12 +7,12 @@
 //
 
 import Foundation
-import os
+import OSLog
 
 /// Centralized logger. Usage: AppLogger.shared.info("message")
 final class AppLogger {
     static let shared = AppLogger()
-    private let logger = os.Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.askify", category: "app")
+    private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.askify", category: "app")
     
     private init() {}
     

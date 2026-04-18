@@ -13,6 +13,12 @@ final class UserService {
     static let shared = UserService()
     private let db = Firestore.firestore()
     private var usersRef: CollectionReference { db.collection("users") }
+    private func followersRef(userId: String) -> CollectionReference {
+        db.collection("users").document(userId).collection("followers")
+    }
+    private func followingRef(userId: String) -> CollectionReference {
+        db.collection("users").document(userId).collection("following")
+    }
     
     private init() {}
     
@@ -65,6 +71,123 @@ final class UserService {
         try await propagateUsernameChange(userId: userId, username: normalizedUsername)
     }
 
+    // MARK: - Follow
+
+    func isFollowing(currentUserId: String, targetUserId: String) async throws -> Bool {
+        guard !currentUserId.isEmpty, !targetUserId.isEmpty, currentUserId != targetUserId else {
+            return false
+        }
+
+        let snapshot = try await followingRef(userId: currentUserId)
+            .document(targetUserId)
+            .getDocument()
+        return snapshot.exists
+    }
+
+    func follow(currentUser: AppUser, targetUser: AppUser) async throws {
+        guard let currentUserId = currentUser.id,
+              let targetUserId = targetUser.id,
+              currentUserId != targetUserId else {
+            return
+        }
+
+        let currentFollowingDoc = followingRef(userId: currentUserId).document(targetUserId)
+        let targetFollowerDoc = followersRef(userId: targetUserId).document(currentUserId)
+        let currentUserDoc = usersRef.document(currentUserId)
+        let targetUserDoc = usersRef.document(targetUserId)
+
+        let followingPayload: [String: Any] = [
+            "userId": targetUserId,
+            "username": targetUser.username,
+            "createdAt": Date()
+        ]
+        let followerPayload: [String: Any] = [
+            "userId": currentUserId,
+            "username": currentUser.username,
+            "createdAt": Date()
+        ]
+
+        let existing = try await currentFollowingDoc.getDocument()
+        guard !existing.exists else { return }
+
+        let batch = db.batch()
+        batch.setData(followingPayload, forDocument: currentFollowingDoc)
+        batch.setData(followerPayload, forDocument: targetFollowerDoc)
+        batch.updateData(["followingCount": FieldValue.increment(Int64(1))], forDocument: currentUserDoc)
+        batch.updateData(["followerCount": FieldValue.increment(Int64(1))], forDocument: targetUserDoc)
+        try await batch.commit()
+
+        do {
+            try await NotificationService.shared.createFollowNotification(
+                recipientId: targetUserId,
+                actorId: currentUserId,
+                actorUsername: currentUser.username
+            )
+        } catch {
+            AppLogger.shared.error("Follow notification creation failed: \(error.localizedDescription)")
+        }
+    }
+
+    func unfollow(currentUserId: String, targetUserId: String) async throws {
+        guard !currentUserId.isEmpty,
+              !targetUserId.isEmpty,
+              currentUserId != targetUserId else {
+            return
+        }
+
+        let currentFollowingDoc = followingRef(userId: currentUserId).document(targetUserId)
+        let targetFollowerDoc = followersRef(userId: targetUserId).document(currentUserId)
+        let currentUserDoc = usersRef.document(currentUserId)
+        let targetUserDoc = usersRef.document(targetUserId)
+
+        let existing = try await currentFollowingDoc.getDocument()
+        guard existing.exists else { return }
+
+        let batch = db.batch()
+        batch.deleteDocument(currentFollowingDoc)
+        batch.deleteDocument(targetFollowerDoc)
+        batch.updateData(["followingCount": FieldValue.increment(Int64(-1))], forDocument: currentUserDoc)
+        batch.updateData(["followerCount": FieldValue.increment(Int64(-1))], forDocument: targetUserDoc)
+        try await batch.commit()
+    }
+
+    func removeFollower(currentUserId: String, followerId: String) async throws {
+        guard !currentUserId.isEmpty,
+              !followerId.isEmpty,
+              currentUserId != followerId else {
+            return
+        }
+
+        let myFollowerDoc = followersRef(userId: currentUserId).document(followerId)
+        let theirFollowingDoc = followingRef(userId: followerId).document(currentUserId)
+        let currentUserDoc = usersRef.document(currentUserId)
+        let followerUserDoc = usersRef.document(followerId)
+
+        let existing = try await myFollowerDoc.getDocument()
+        guard existing.exists else { return }
+
+        let batch = db.batch()
+        batch.deleteDocument(myFollowerDoc)
+        batch.deleteDocument(theirFollowingDoc)
+        batch.updateData(["followerCount": FieldValue.increment(Int64(-1))], forDocument: currentUserDoc)
+        batch.updateData(["followingCount": FieldValue.increment(Int64(-1))], forDocument: followerUserDoc)
+        try await batch.commit()
+    }
+
+    func fetchFollowers(userId: String) async throws -> [UserRelationship] {
+        let snapshot = try await followersRef(userId: userId)
+            .order(by: "createdAt", descending: true)
+            .getDocuments()
+        return snapshot.documents.compactMap { try? $0.data(as: UserRelationship.self) }
+    }
+
+    func fetchFollowing(userId: String) async throws -> [UserRelationship] {
+        let snapshot = try await followingRef(userId: userId)
+            .order(by: "createdAt", descending: true)
+            .getDocuments()
+        return snapshot.documents.compactMap { try? $0.data(as: UserRelationship.self) }
+    }
+
     private func propagateUsernameChange(userId: String, username: String) async throws {
         let questionsSnapshot = try await db.collection("questions")
             .whereField("authorId", isEqualTo: userId)
@@ -89,6 +212,22 @@ final class UserService {
                 .collection("comments")
                 .document(commentDocument.documentID)
                 .updateData(["authorUsername": username])
+        }
+
+        let followersSnapshot = try await followersRef(userId: userId).getDocuments()
+        for followerDocument in followersSnapshot.documents {
+            let followerId = followerDocument.documentID
+            try await followingRef(userId: followerId)
+                .document(userId)
+                .updateData(["username": username])
+        }
+
+        let followingSnapshot = try await followingRef(userId: userId).getDocuments()
+        for followingDocument in followingSnapshot.documents {
+            let followingUserId = followingDocument.documentID
+            try await followersRef(userId: followingUserId)
+                .document(userId)
+                .updateData(["username": username])
         }
     }
 }

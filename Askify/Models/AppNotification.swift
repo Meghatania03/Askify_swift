@@ -12,6 +12,7 @@ import FirebaseFirestore
 enum AppNotificationType: String, Codable {
     case commentOnQuestion
     case replyOnComment
+    case newFollower
 }
 
 struct AppNotification: Codable, Identifiable {
@@ -19,9 +20,9 @@ struct AppNotification: Codable, Identifiable {
     var recipientId: String
     var actorId: String
     var actorUsername: String
-    var questionId: String
-    var questionTitle: String
-    var commentId: String
+    var questionId: String?
+    var questionTitle: String?
+    var commentId: String?
     var parentCommentId: String?
     var type: AppNotificationType
     var isRead: Bool
@@ -33,15 +34,19 @@ struct AppNotification: Codable, Identifiable {
             return "New answer on your question"
         case .replyOnComment:
             return "New reply to your comment"
+        case .newFollower:
+            return "New follower"
         }
     }
 
     var message: String {
         switch type {
         case .commentOnQuestion:
-            return "@\(actorUsername) commented on \"\(questionTitle.truncated(to: 48))\""
+            return "@\(actorUsername) commented on \"\((questionTitle ?? "your post").truncated(to: 48))\""
         case .replyOnComment:
-            return "@\(actorUsername) replied to your comment in \"\(questionTitle.truncated(to: 40))\""
+            return "@\(actorUsername) replied to your comment in \"\((questionTitle ?? "your post").truncated(to: 40))\""
+        case .newFollower:
+            return "@\(actorUsername) started following you"
         }
     }
 }

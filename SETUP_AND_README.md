@@ -1,4 +1,20 @@
-# Askify — Setup Guide & README
+# Askify — README & Setup
+
+Askify is a SwiftUI + Firebase (Auth + Firestore) community Q&A app.
+
+## ✨ Key Features (Current)
+
+- **Auth**: Email/password sign up + log in + forgot password
+- **Question feed**: New, Top, and **Following** feeds + pagination
+- **Top News**: “Top News” feed with **Tech** (Hacker News) + **General** (Reddit World News)
+- **Posting**: Create questions with optional tags (up to 5)
+- **Search**: Built-in search UI that filters loaded items (questions/tags/users)
+- **Threaded answers**: Nested replies rendered as a comment tree
+- **Voting**: Upvote/downvote questions and comments (transaction-based)
+- **Profiles**: View profiles, **edit your username + bio**, and see karma
+- **Follow system**: Follow/unfollow users + followers/following lists
+- **In-app notifications**: New answer, reply, and new follower notifications + unread badge
+- **Theme**: Light/Dark/System appearance toggle
 
 ## 📋 Step-by-Step Setup Guide
 
@@ -6,9 +22,9 @@
 
 Your existing Xcode project is already set up. You need to:
 
-1. **Update Deployment Target**: In Xcode, select the **Askify** target → **General** tab → set **Minimum Deployments** to **iOS 17.0** (or higher). Since you mentioned iOS 26, set it to whatever your Xcode version supports as the latest.
+1. **Update Deployment Target**: In Xcode, select the **Askify** target → **General** tab → set the deployment target to **iOS 17.0+** (or whatever minimum you want to support).
 
-2. **Update Device Target**: In the scheme dropdown at the top of Xcode, choose your simulator (iPhone 17 or latest available).
+2. **Update Device Target**: In the scheme dropdown at the top of Xcode, choose any recent iPhone simulator.
 
 ### 2. Firebase Project Setup
 
@@ -26,7 +42,7 @@ In the Firebase Console:
 
 1. **Authentication** → Sign-in method → Enable **Email/Password**
 2. **Firestore Database** → Create database → Start in **test mode** (we'll add rules next)
-3. **Storage** → Get started (for future image uploads — not used yet)
+3. (Optional) **Storage** → Get started (not used in the current app)
 
 ### 4. Paste Firestore Security Rules
 
@@ -34,22 +50,19 @@ In the Firebase Console:
 2. Replace everything with the contents of `firestore.rules` in this project
 3. Click **Publish**
 
-### 5. Create Firestore Composite Indexes
+These rules support the current app features:
+- `/users/{userId}` profiles + follower/following counts
+- `/users/{userId}/followers` and `/users/{userId}/following`
+- `/users/{userId}/notifications` for in-app notifications
+- `/questions/{questionId}` and `/questions/{questionId}/comments/{commentId}`
+- `/users/{userId}/comments` mirrored comment docs for fast profile loading
+- `/votes/{voteId}` for votes
 
-Firebase will automatically prompt you to create indexes when queries fail, but you can set them up proactively:
+### 5. Firestore Indexes (Usually Not Needed)
 
-1. Firebase Console → Firestore Database → **Indexes** tab → **Composite** tab
-2. Create these indexes:
+This project mostly uses **single-field** queries (for example, ordering by `createdAt` / `upvoteCount`). Firestore indexes these automatically.
 
-| Collection    | Fields                              | Query scope   |
-|---------------|-------------------------------------|---------------|
-| `questions`   | `createdAt` DESC                    | Collection    |
-| `questions`   | `upvoteCount` DESC                  | Collection    |
-| `questions`   | `authorId` ASC, `createdAt` DESC    | Collection    |
-| `comments`    | `createdAt` ASC                     | Collection    |
-| `comments`    | `authorId` ASC, `createdAt` DESC    | Collection Group |
-
-**Note**: The collection group index for `comments` is needed because the Profile tab queries comments across all questions.
+If Firestore ever needs a composite index, the Firebase console will show a direct link to create it when a query fails.
 
 ### 6. Swift Package Manager (Firebase SDK)
 
@@ -85,6 +98,22 @@ Your project already has the Firebase SPM packages. If you need to re-add them:
 
 ---
 
+## 🗃 Firestore Data Model (Collections)
+
+High-level structure used by the app:
+
+- `users/{userId}`
+  - fields: `email`, `username`, `bio?`, `createdAt`, `karma`, `followerCount`, `followingCount`
+  - `followers/{followerId}`: `{ userId, username, createdAt }`
+  - `following/{followingUserId}`: `{ userId, username, createdAt }`
+  - `notifications/{notificationId}`: `{ recipientId, actorId, actorUsername, type, isRead, createdAt, questionId?, commentId? }`
+  - `comments/{commentId}` (mirror): `{ questionId, parentCommentId?, authorId, authorUsername, body, createdAt, ... }`
+- `questions/{questionId}`
+  - fields: `authorId`, `authorUsername`, `title`, `body`, `tags[]`, `createdAt`, `updatedAt?`, `upvoteCount`, `downvoteCount`, `commentCount`
+  - `comments/{commentId}`: same comment shape as mirror docs
+- `votes/{userId}_{targetId}`
+  - fields: `userId`, `targetId`, `targetType`, `value`
+
 ## 🏗 Project Structure
 
 ```
@@ -94,8 +123,10 @@ Askify/
   
   Models/
     AppUser.swift              ← User data model
+    AppNotification.swift      ← In-app notification model
     Question.swift             ← Question data model
     Comment.swift              ← Comment model + tree builder
+    NewsArticle.swift          ← Top News model
     Vote.swift                 ← Vote model + target enum
   
   Services/
@@ -104,6 +135,9 @@ Askify/
     QuestionService.swift      ← Paginated question queries
     CommentService.swift       ← Comment CRUD
     VoteService.swift          ← Transaction-based voting
+    NotificationService.swift  ← In-app notifications
+    NewsService.swift          ← Top News sources (HN + Reddit)
+    DebugSeedService.swift     ← Demo data seeding (DEBUG only)
   
   ViewModels/
     AuthViewModel.swift        ← Auth state (EnvironmentObject)
@@ -111,6 +145,7 @@ Askify/
     QuestionDetailViewModel.swift
     ComposeQuestionViewModel.swift
     ProfileViewModel.swift
+    NotificationsViewModel.swift
   
   Views/
     MainTabView.swift          ← Tab navigation
@@ -121,7 +156,11 @@ Askify/
       AuthFlowView.swift
     Feed/
       FeedView.swift
+      NewsRowView.swift
       QuestionRowView.swift
+      TagQuestionsView.swift
+    Notifications/
+      NotificationsView.swift
     Question/
       QuestionDetailView.swift
       CommentRowView.swift
@@ -154,6 +193,14 @@ Askify/
 5. Create an account with email, password, and a username
 6. Start posting questions and answers!
 
+### Top News Notes
+
+The **Top News** feed fetches from public endpoints:
+- Tech: Hacker News (Algolia API)
+- General: Reddit `/r/worldnews` top posts
+
+If either source is rate-limited or blocked on your network, the app will show an empty/error state for Top News while the Q&A features continue to work.
+
 ---
 
 ## 🌗 Dark Mode / Light Mode
@@ -170,15 +217,12 @@ All colors are adaptive — cards, backgrounds, text, and vote controls look gre
 ## ⚠️ Known Limitations
 
 1. **No image uploads** — Firebase Storage is set up but not used yet.
-2. **No push notifications** — Users aren't notified of new answers or votes.
-3. **No search** — There's no way to search questions by keyword yet.
-4. **No reporting/moderation** — No ability to flag inappropriate content.
-5. **No real-time updates** — The feed uses pull-to-refresh, not live Firestore listeners.
-6. **Cascading deletes are client-side** — Deleting a question deletes its comments in a batch write. A Cloud Function would be more reliable at scale.
-7. **"Hot" sort is client-side only** — It sorts the current page by hot score, not globally.
-8. **Collection group index required** — The Profile tab's "My Comments" requires a collection group index on `comments` (see setup guide).
-9. **No offline support** — Firestore has offline persistence by default, but the app doesn't explicitly handle offline states.
-10. **No user profile editing** — Username can't be changed after signup.
+2. **No push notifications (FCM)** — notifications are in-app only (badge + list).
+3. **No reporting/moderation** — No ability to flag inappropriate content.
+4. **Feed is not real-time** — uses pull-to-refresh/pagination (notifications unread badge uses a snapshot listener).
+5. **Cascading deletes are client-side** — deleting a question deletes its comments in a batch write; a Cloud Function would be more reliable at scale.
+6. **Search is local** — the search bar filters only the currently loaded questions.
+7. **No offline UX** — Firestore has persistence, but the UI doesn’t explicitly handle offline mode.
 
 ---
 
@@ -186,7 +230,7 @@ All colors are adaptive — cards, backgrounds, text, and vote controls look gre
 
 ### Phase 3: Enhanced UX
 - [ ] Real-time listeners on the feed (Firestore snapshots)
-- [ ] Full-text search using Algolia or Firebase Extensions
+- [ ] Server-backed search (Algolia / Typesense / Firebase Extensions)
 - [ ] User profile pages (tap username to see their posts)
 - [ ] Bookmarks / saved questions
 - [ ] Share question via URL / deep links

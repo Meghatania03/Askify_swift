@@ -16,7 +16,7 @@ private struct NotificationRoute: Hashable {
 struct NotificationsView: View {
     @EnvironmentObject private var authVM: AuthViewModel
     @StateObject private var vm = NotificationsViewModel()
-    @State private var navigationPath: [NotificationRoute] = []
+    @State private var navigationPath = NavigationPath()
     var onUnreadCountChange: ((Int) -> Void)? = nil
 
     var body: some View {
@@ -86,9 +86,14 @@ struct NotificationsView: View {
             onUnreadCountChange?(vm.unreadCount)
         }
 
+        guard let questionId = notification.questionId,
+              let commentId = notification.commentId else {
+            return
+        }
+
         let route = NotificationRoute(
-            questionId: notification.questionId,
-            commentId: notification.commentId,
+            questionId: questionId,
+            commentId: commentId,
             notificationId: notificationId
         )
         navigationPath.append(route)
@@ -137,7 +142,7 @@ private struct NotificationRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: notification.type == .replyOnComment ? "arrowshape.turn.up.left.fill" : "bubble.left.and.bubble.right.fill")
+            Image(systemName: iconName)
                 .foregroundStyle(notification.isRead ? Color.secondary : Color.accentEnd)
                 .font(.system(size: 18, weight: .semibold))
                 .padding(.top, 2)
@@ -164,5 +169,16 @@ private struct NotificationRow: View {
             Spacer(minLength: 0)
         }
         .padding(.vertical, 6)
+    }
+
+    private var iconName: String {
+        switch notification.type {
+        case .replyOnComment:
+            return "arrowshape.turn.up.left.fill"
+        case .commentOnQuestion:
+            return "bubble.left.and.bubble.right.fill"
+        case .newFollower:
+            return "person.badge.plus.fill"
+        }
     }
 }

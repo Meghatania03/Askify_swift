@@ -59,6 +59,9 @@
 		AA0000000000000000000089 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000026 /* NotificationService.swift */; };
 		AA000000000000000000008A /* NotificationsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000027 /* NotificationsViewModel.swift */; };
 		AA000000000000000000008B /* NotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000028 /* NotificationsView.swift */; };
+		AA000000000000000000008C /* NewsArticle.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000029 /* NewsArticle.swift */; };
+		AA000000000000000000008D /* NewsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000002A /* NewsService.swift */; };
+		AA000000000000000000008E /* NewsRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000002B /* NewsRowView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -131,6 +134,9 @@
 		AA0000000000000000000026 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		AA0000000000000000000027 /* NotificationsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsViewModel.swift; sourceTree = "<group>"; };
 		AA0000000000000000000028 /* NotificationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000029 /* NewsArticle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsArticle.swift; sourceTree = "<group>"; };
+		AA000000000000000000002A /* NewsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsService.swift; sourceTree = "<group>"; };
+		AA000000000000000000002B /* NewsRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsRowView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -239,6 +245,7 @@
 				AA0000000000000000000001 /* AppUser.swift */,
 				AA0000000000000000000025 /* AppNotification.swift */,
 				AA0000000000000000000002 /* Comment.swift */,
+				AA0000000000000000000029 /* NewsArticle.swift */,
 				AA0000000000000000000003 /* Question.swift */,
 				AA0000000000000000000004 /* Vote.swift */,
 			);
@@ -251,6 +258,7 @@
 				AA0000000000000000000005 /* AuthService.swift */,
 				AA0000000000000000000006 /* CommentService.swift */,
 				AA0000000000000000000023 /* DebugSeedService.swift */,
+				AA000000000000000000002A /* NewsService.swift */,
 				AA0000000000000000000026 /* NotificationService.swift */,
 				AA0000000000000000000007 /* QuestionService.swift */,
 				AA0000000000000000000008 /* UserService.swift */,
@@ -321,6 +329,7 @@
 			isa = PBXGroup;
 			children = (
 				AA0000000000000000000019 /* FeedView.swift */,
+				AA000000000000000000002B /* NewsRowView.swift */,
 				AA000000000000000000001A /* QuestionRowView.swift */,
 				AA0000000000000000000024 /* TagQuestionsView.swift */,
 			);
@@ -504,6 +513,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA000000000000000000008E /* NewsRowView.swift in Sources */,
+				AA000000000000000000008D /* NewsService.swift in Sources */,
+				AA000000000000000000008C /* NewsArticle.swift in Sources */,
 				AA000000000000000000008B /* NotificationsView.swift in Sources */,
 				AA000000000000000000008A /* NotificationsViewModel.swift in Sources */,
 				AA0000000000000000000089 /* NotificationService.swift in Sources */,

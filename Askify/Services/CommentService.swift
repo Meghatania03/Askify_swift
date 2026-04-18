@@ -40,7 +40,6 @@ final class CommentService {
     // MARK: - Fetch Comments by Author
     
     func fetchComments(byAuthor authorId: String) async throws -> [Comment] {
-        // Read from per-user mirror to avoid collectionGroup index requirements.
         let snapshot = try await userCommentsRef(userId: authorId).getDocuments()
         let comments = snapshot.documents.compactMap { try? $0.data(as: Comment.self) }
         return comments.sorted { $0.createdAt > $1.createdAt }
@@ -65,8 +64,7 @@ final class CommentService {
                 .getDocument()
             parentAuthorId = parentSnapshot.data()?["authorId"] as? String
         }
-        
-        // Batch: write question comment + user mirror + increment question commentCount.
+
         let batch = db.batch()
         var payload = try Firestore.Encoder().encode(comment)
         payload["id"] = commentRef.documentID
@@ -110,7 +108,7 @@ final class CommentService {
     func updateComment(questionId: String, commentId: String, body: String) async throws {
         let questionCommentRef = commentsRef(questionId: questionId).document(commentId)
         let snap = try await questionCommentRef.getDocument()
-        let authorId = snap.data()? ["authorId"] as? String
+        let authorId = snap.data()?["authorId"] as? String
 
         let update: [String: Any] = [
             "body": body,
@@ -132,7 +130,7 @@ final class CommentService {
         let commentRef = commentsRef(questionId: questionId).document(commentId)
 
         let snap = try await commentRef.getDocument()
-        let authorId = snap.data()? ["authorId"] as? String
+        let authorId = snap.data()?["authorId"] as? String
         
         let batch = db.batch()
         batch.deleteDocument(commentRef)

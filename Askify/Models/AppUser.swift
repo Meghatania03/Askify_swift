@@ -17,6 +17,8 @@ struct AppUser: Codable, Identifiable {
     var bio: String?
     var createdAt: Date
     var karma: Int
+    var followerCount: Int?
+    var followingCount: Int?
     
     /// Convenience: creates a new user with default values.
     static func new(id: String, email: String, username: String) -> AppUser {
@@ -26,7 +28,18 @@ struct AppUser: Codable, Identifiable {
             username: username,
             bio: nil,
             createdAt: Date(),
-            karma: 0
+            karma: 0,
+            followerCount: 0,
+            followingCount: 0
         )
     }
+}
+
+/// A lightweight user relation document used for followers/following lists.
+/// Stored under /users/{userId}/followers and /users/{userId}/following.
+struct UserRelationship: Codable, Identifiable {
+    @DocumentID var id: String?
+    var userId: String
+    var username: String
+    var createdAt: Date
 }

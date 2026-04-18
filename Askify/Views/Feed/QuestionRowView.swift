@@ -13,6 +13,7 @@ struct QuestionRowView: View {
     let userVote: Int          // current user's vote: 1, -1, or 0
     let onVote: (Int) -> Void  // called with 1 (up) or -1 (down)
     var onQuestionTap: () -> Void = {}
+    var onAuthorTap: ((String) -> Void)? = nil
     var onTagTap: ((String) -> Void)? = nil
     
     var body: some View {
@@ -42,9 +43,14 @@ struct QuestionRowView: View {
 
                         // Footer: author, time, comment count
                         HStack(spacing: 12) {
-                            Label(question.authorUsername, systemImage: "person.fill")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                            Button {
+                                onAuthorTap?(question.authorId)
+                            } label: {
+                                Label(question.authorUsername, systemImage: "person.fill")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .buttonStyle(.plain)
 
                             Label(question.createdAt.relativeString, systemImage: "clock")
                                 .font(.caption)

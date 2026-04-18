@@ -55,6 +55,29 @@ final class NotificationService {
         _ = try notificationsRef(userId: recipientId).addDocument(from: notification)
     }
 
+    func createFollowNotification(
+        recipientId: String,
+        actorId: String,
+        actorUsername: String
+    ) async throws {
+        guard recipientId != actorId else { return }
+
+        let notification = AppNotification(
+            recipientId: recipientId,
+            actorId: actorId,
+            actorUsername: actorUsername,
+            questionId: nil,
+            questionTitle: nil,
+            commentId: nil,
+            parentCommentId: nil,
+            type: .newFollower,
+            isRead: false,
+            createdAt: Date()
+        )
+
+        _ = try notificationsRef(userId: recipientId).addDocument(from: notification)
+    }
+
     func markAsRead(userId: String, notificationId: String) async throws {
         try await notificationsRef(userId: userId).document(notificationId).updateData([
             "isRead": true

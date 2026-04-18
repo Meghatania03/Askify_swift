@@ -28,7 +28,9 @@ struct TagQuestionsView: View {
                 ScrollView {
                     LazyVStack(spacing: 12) {
                         ForEach(questions) { question in
-                            NavigationLink(value: question) {
+                            NavigationLink {
+                                QuestionDetailView(question: question)
+                            } label: {
                                 QuestionRowView(
                                     question: question,
                                     userVote: 0,
