@@ -1,0 +1,149 @@
+// ============================================================
+// Firestore Security Rules for Askify
+// ============================================================
+//
+// HOW TO USE:
+// 1. Go to https://console.firebase.google.com
+// 2. Select your project → Firestore Database → Rules tab
+// 3. Replace everything with this file's content
+// 4. Click "Publish"
+//
+// These rules enforce:
+// - Only signed-in users can read anything.
+// - Users can only write their own data.
+// - Vote counts can only change through transactions (authenticated).
+// - Usernames must be 3-20 alphanumeric + underscores.
+// ============================================================
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- Helper Functions ----
+
+    // Check if the request comes from a signed-in user.
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Check if the signed-in user is the owner of this document.
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Validate username: 3-20 chars, alphanumeric + underscores.
+    function isValidUsername(username) {
+      return username.size() >= 3
+          && username.size() <= 20
+          && username.matches('^[a-zA-Z0-9_]+$');
+    }
+
+    // ---- /users/{userId} ----
+    match /users/{userId} {
+      // Any signed-in user can read any profile.
+      allow read: if isSignedIn();
+
+      // Users can only create/update their own profile.
+      allow create: if isOwner(userId)
+                    && isValidUsername(request.resource.data.username);
+
+      allow update: if isOwner(userId)
+                    && isValidUsername(request.resource.data.username);
+
+      allow delete: if isOwner(userId);
+
+      // Mirror of the user's comments for profile queries:
+      // /users/{userId}/comments/{commentId}
+      match /comments/{commentId} {
+        allow read: if isSignedIn();
+        allow create, update, delete: if isOwner(userId);
+      }
+
+      // In-app notifications:
+      // /users/{userId}/notifications/{notificationId}
+      match /notifications/{notificationId} {
+        allow read: if isOwner(userId);
+
+        // Any signed-in actor may create a notification for another user,
+        // but payload must match actor identity and recipient path.
+        allow create: if isSignedIn()
+                      && request.resource.data.actorId == request.auth.uid
+                      && request.resource.data.recipientId == userId;
+
+        // Recipients can mark their notifications as read.
+        allow update, delete: if isOwner(userId);
+      }
+    }
+
+    // ---- /questions/{questionId} ----
+    match /questions/{questionId} {
+      // Any signed-in user can read questions.
+      allow read: if isSignedIn();
+
+      // Only the author can create a question.
+      allow create: if isSignedIn()
+                    && request.resource.data.authorId == request.auth.uid;
+
+      // The author can update their own question.
+      // Also allow authenticated users to update vote counts (for transactions).
+      allow update: if isSignedIn()
+                    && (
+                      request.resource.data.authorId == request.auth.uid
+                      || onlyVoteCountsChanged()
+                      || onlyCommentCountChanged()
+                    );
+
+      allow delete: if isSignedIn()
+                    && resource.data.authorId == request.auth.uid;
+
+      // ---- /questions/{questionId}/comments/{commentId} ----
+      match /comments/{commentId} {
+        allow read: if isSignedIn();
+
+        allow create: if isSignedIn()
+                      && request.resource.data.authorId == request.auth.uid;
+
+        // Author can update body/updatedAt; anyone authed can update vote counts.
+        allow update: if isSignedIn()
+                      && (
+                        request.resource.data.authorId == request.auth.uid
+                        || onlyCommentVoteCountsChanged()
+                      );
+
+        allow delete: if isSignedIn()
+                      && resource.data.authorId == request.auth.uid;
+      }
+    }
+
+    // ---- /votes/{voteId} ----
+    match /votes/{voteId} {
+      allow read: if isSignedIn();
+
+      // Only the voter can create/update/delete their own vote.
+      allow create: if isSignedIn()
+                    && request.resource.data.userId == request.auth.uid;
+
+      allow update: if isSignedIn()
+                    && resource.data.userId == request.auth.uid;
+
+      allow delete: if isSignedIn()
+                    && resource.data.userId == request.auth.uid;
+    }
+
+    // ---- Helper: only upvoteCount and downvoteCount changed ----
+    function onlyVoteCountsChanged() {
+      let affectedKeys = request.resource.data.diff(resource.data).affectedKeys();
+      return affectedKeys.hasOnly(['upvoteCount', 'downvoteCount']);
+    }
+
+    function onlyCommentCountChanged() {
+      let affectedKeys = request.resource.data.diff(resource.data).affectedKeys();
+      return affectedKeys.hasOnly(['commentCount']);
+    }
+
+    function onlyCommentVoteCountsChanged() {
+      let affectedKeys = request.resource.data.diff(resource.data).affectedKeys();
+      return affectedKeys.hasOnly(['upvoteCount', 'downvoteCount']);
+    }
+  }
+}

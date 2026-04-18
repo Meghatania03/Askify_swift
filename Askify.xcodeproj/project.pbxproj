@@ -1,0 +1,938 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		229E9CE42F92ED7600B50F34 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 229E9CE32F92ED7600B50F34 /* GoogleService-Info.plist */; };
+		5E1E56C42F86344D00369B54 /* AskifyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1E56C32F86344D00369B54 /* AskifyApp.swift */; };
+		5E1E56C62F86344D00369B54 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1E56C52F86344D00369B54 /* ContentView.swift */; };
+		5E1E56C82F86345100369B54 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5E1E56C72F86345100369B54 /* Assets.xcassets */; };
+		5E1E56CC2F86345100369B54 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5E1E56CB2F86345100369B54 /* Preview Assets.xcassets */; };
+		5E1E56D62F86345100369B54 /* AskifyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1E56D52F86345100369B54 /* AskifyTests.swift */; };
+		5E1E56E02F86345100369B54 /* AskifyUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1E56DF2F86345100369B54 /* AskifyUITests.swift */; };
+		5E1E56E22F86345100369B54 /* AskifyUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1E56E12F86345100369B54 /* AskifyUITestsLaunchTests.swift */; };
+		AA0000000000000000000041 /* AppUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000001 /* AppUser.swift */; };
+		AA0000000000000000000042 /* Comment.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000002 /* Comment.swift */; };
+		AA0000000000000000000043 /* Question.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000003 /* Question.swift */; };
+		AA0000000000000000000044 /* Vote.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000004 /* Vote.swift */; };
+		AA0000000000000000000045 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000005 /* AuthService.swift */; };
+		AA0000000000000000000046 /* CommentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000006 /* CommentService.swift */; };
+		AA0000000000000000000047 /* QuestionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000007 /* QuestionService.swift */; };
+		AA0000000000000000000048 /* UserService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000008 /* UserService.swift */; };
+		AA0000000000000000000049 /* VoteService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000009 /* VoteService.swift */; };
+		AA000000000000000000004A /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000A /* AppTheme.swift */; };
+		AA000000000000000000004B /* Date+Relative.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000B /* Date+Relative.swift */; };
+		AA000000000000000000004C /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000C /* Logger.swift */; };
+		AA000000000000000000004D /* String+Validation.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000D /* String+Validation.swift */; };
+		AA000000000000000000004E /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000E /* AuthViewModel.swift */; };
+		AA000000000000000000004F /* ComposeQuestionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000F /* ComposeQuestionViewModel.swift */; };
+		AA0000000000000000000050 /* FeedViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000010 /* FeedViewModel.swift */; };
+		AA0000000000000000000051 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000011 /* ProfileViewModel.swift */; };
+		AA0000000000000000000052 /* QuestionDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000012 /* QuestionDetailViewModel.swift */; };
+		AA0000000000000000000053 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000013 /* MainTabView.swift */; };
+		AA0000000000000000000054 /* AuthFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000014 /* AuthFlowView.swift */; };
+		AA0000000000000000000055 /* ForgotPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000015 /* ForgotPasswordView.swift */; };
+		AA0000000000000000000056 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000016 /* LoginView.swift */; };
+		AA0000000000000000000057 /* SignUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000017 /* SignUpView.swift */; };
+		AA0000000000000000000058 /* ComposeQuestionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000018 /* ComposeQuestionView.swift */; };
+		AA0000000000000000000059 /* FeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000019 /* FeedView.swift */; };
+		AA000000000000000000005A /* QuestionRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000001A /* QuestionRowView.swift */; };
+		AA000000000000000000005B /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000001B /* ProfileView.swift */; };
+		AA000000000000000000005C /* CommentComposerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000001C /* CommentComposerView.swift */; };
+		AA000000000000000000005D /* CommentRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000001D /* CommentRowView.swift */; };
+		AA000000000000000000005E /* QuestionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000001E /* QuestionDetailView.swift */; };
+		AA000000000000000000005F /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000001F /* EmptyStateView.swift */; };
+		AA0000000000000000000060 /* ErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000020 /* ErrorView.swift */; };
+		AA0000000000000000000061 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000021 /* LoadingView.swift */; };
+		AA0000000000000000000062 /* VoteControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000022 /* VoteControlView.swift */; };
+		AA0000000000000000000063 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000080 /* FirebaseCore */; };
+		AA0000000000000000000064 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000081 /* FirebaseAuth */; };
+		AA0000000000000000000065 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000082 /* FirebaseFirestore */; };
+		AA0000000000000000000067 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000084 /* FirebaseAnalytics */; };
+		AA0000000000000000000069 /* DebugSeedService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000023 /* DebugSeedService.swift */; };
+		AA0000000000000000000070 /* TagQuestionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000024 /* TagQuestionsView.swift */; };
+		AA0000000000000000000088 /* AppNotification.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000025 /* AppNotification.swift */; };
+		AA0000000000000000000089 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000026 /* NotificationService.swift */; };
+		AA000000000000000000008A /* NotificationsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000027 /* NotificationsViewModel.swift */; };
+		AA000000000000000000008B /* NotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000028 /* NotificationsView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5E1E56D22F86345100369B54 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5E1E56B82F86344D00369B54 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5E1E56BF2F86344D00369B54;
+			remoteInfo = Askify;
+		};
+		5E1E56DC2F86345100369B54 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5E1E56B82F86344D00369B54 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5E1E56BF2F86344D00369B54;
+			remoteInfo = Askify;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		229E9CE32F92ED7600B50F34 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		5E1E56C02F86344D00369B54 /* Askify.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Askify.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E1E56C32F86344D00369B54 /* AskifyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskifyApp.swift; sourceTree = "<group>"; };
+		5E1E56C52F86344D00369B54 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		5E1E56C72F86345100369B54 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5E1E56C92F86345100369B54 /* Askify.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Askify.entitlements; sourceTree = "<group>"; };
+		5E1E56CB2F86345100369B54 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		5E1E56D12F86345100369B54 /* AskifyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AskifyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E1E56D52F86345100369B54 /* AskifyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskifyTests.swift; sourceTree = "<group>"; };
+		5E1E56DB2F86345100369B54 /* AskifyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AskifyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E1E56DF2F86345100369B54 /* AskifyUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskifyUITests.swift; sourceTree = "<group>"; };
+		5E1E56E12F86345100369B54 /* AskifyUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskifyUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		AA0000000000000000000001 /* AppUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUser.swift; sourceTree = "<group>"; };
+		AA0000000000000000000002 /* Comment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Comment.swift; sourceTree = "<group>"; };
+		AA0000000000000000000003 /* Question.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Question.swift; sourceTree = "<group>"; };
+		AA0000000000000000000004 /* Vote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vote.swift; sourceTree = "<group>"; };
+		AA0000000000000000000005 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		AA0000000000000000000006 /* CommentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentService.swift; sourceTree = "<group>"; };
+		AA0000000000000000000007 /* QuestionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionService.swift; sourceTree = "<group>"; };
+		AA0000000000000000000008 /* UserService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserService.swift; sourceTree = "<group>"; };
+		AA0000000000000000000009 /* VoteService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoteService.swift; sourceTree = "<group>"; };
+		AA000000000000000000000A /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		AA000000000000000000000B /* Date+Relative.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Relative.swift"; sourceTree = "<group>"; };
+		AA000000000000000000000C /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
+		AA000000000000000000000D /* String+Validation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Validation.swift"; sourceTree = "<group>"; };
+		AA000000000000000000000E /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		AA000000000000000000000F /* ComposeQuestionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposeQuestionViewModel.swift; sourceTree = "<group>"; };
+		AA0000000000000000000010 /* FeedViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedViewModel.swift; sourceTree = "<group>"; };
+		AA0000000000000000000011 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		AA0000000000000000000012 /* QuestionDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionDetailViewModel.swift; sourceTree = "<group>"; };
+		AA0000000000000000000013 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000014 /* AuthFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthFlowView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000015 /* ForgotPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000016 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000017 /* SignUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000018 /* ComposeQuestionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposeQuestionView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000019 /* FeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedView.swift; sourceTree = "<group>"; };
+		AA000000000000000000001A /* QuestionRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionRowView.swift; sourceTree = "<group>"; };
+		AA000000000000000000001B /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		AA000000000000000000001C /* CommentComposerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentComposerView.swift; sourceTree = "<group>"; };
+		AA000000000000000000001D /* CommentRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentRowView.swift; sourceTree = "<group>"; };
+		AA000000000000000000001E /* QuestionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionDetailView.swift; sourceTree = "<group>"; };
+		AA000000000000000000001F /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000020 /* ErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000021 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000022 /* VoteControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoteControlView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000023 /* DebugSeedService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugSeedService.swift; sourceTree = "<group>"; };
+		AA0000000000000000000024 /* TagQuestionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagQuestionsView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000025 /* AppNotification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNotification.swift; sourceTree = "<group>"; };
+		AA0000000000000000000026 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		AA0000000000000000000027 /* NotificationsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsViewModel.swift; sourceTree = "<group>"; };
+		AA0000000000000000000028 /* NotificationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5E1E56BD2F86344D00369B54 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000063 /* FirebaseCore in Frameworks */,
+				AA0000000000000000000064 /* FirebaseAuth in Frameworks */,
+				AA0000000000000000000065 /* FirebaseFirestore in Frameworks */,
+				AA0000000000000000000067 /* FirebaseAnalytics in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E1E56CE2F86345100369B54 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E1E56D82F86345100369B54 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		229E9CE52F92EEEA00B50F34 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		5E1E56B72F86344D00369B54 = {
+			isa = PBXGroup;
+			children = (
+				5E1E56C22F86344D00369B54 /* Askify */,
+				5E1E56D42F86345100369B54 /* AskifyTests */,
+				5E1E56DE2F86345100369B54 /* AskifyUITests */,
+				229E9CE52F92EEEA00B50F34 /* Frameworks */,
+				5E1E56C12F86344D00369B54 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5E1E56C12F86344D00369B54 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5E1E56C02F86344D00369B54 /* Askify.app */,
+				5E1E56D12F86345100369B54 /* AskifyTests.xctest */,
+				5E1E56DB2F86345100369B54 /* AskifyUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5E1E56C22F86344D00369B54 /* Askify */ = {
+			isa = PBXGroup;
+			children = (
+				5E1E56C32F86344D00369B54 /* AskifyApp.swift */,
+				229E9CE32F92ED7600B50F34 /* GoogleService-Info.plist */,
+				5E1E56C52F86344D00369B54 /* ContentView.swift */,
+				AA0000000000000000000071 /* Models */,
+				AA0000000000000000000072 /* Services */,
+				AA0000000000000000000073 /* Utilities */,
+				AA0000000000000000000074 /* ViewModels */,
+				AA0000000000000000000075 /* Views */,
+				5E1E56C72F86345100369B54 /* Assets.xcassets */,
+				5E1E56C92F86345100369B54 /* Askify.entitlements */,
+				5E1E56CA2F86345100369B54 /* Preview Content */,
+			);
+			path = Askify;
+			sourceTree = "<group>";
+		};
+		5E1E56CA2F86345100369B54 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				5E1E56CB2F86345100369B54 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		5E1E56D42F86345100369B54 /* AskifyTests */ = {
+			isa = PBXGroup;
+			children = (
+				5E1E56D52F86345100369B54 /* AskifyTests.swift */,
+			);
+			path = AskifyTests;
+			sourceTree = "<group>";
+		};
+		5E1E56DE2F86345100369B54 /* AskifyUITests */ = {
+			isa = PBXGroup;
+			children = (
+				5E1E56DF2F86345100369B54 /* AskifyUITests.swift */,
+				5E1E56E12F86345100369B54 /* AskifyUITestsLaunchTests.swift */,
+			);
+			path = AskifyUITests;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000071 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000001 /* AppUser.swift */,
+				AA0000000000000000000025 /* AppNotification.swift */,
+				AA0000000000000000000002 /* Comment.swift */,
+				AA0000000000000000000003 /* Question.swift */,
+				AA0000000000000000000004 /* Vote.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000072 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000005 /* AuthService.swift */,
+				AA0000000000000000000006 /* CommentService.swift */,
+				AA0000000000000000000023 /* DebugSeedService.swift */,
+				AA0000000000000000000026 /* NotificationService.swift */,
+				AA0000000000000000000007 /* QuestionService.swift */,
+				AA0000000000000000000008 /* UserService.swift */,
+				AA0000000000000000000009 /* VoteService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000073 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000000A /* AppTheme.swift */,
+				AA000000000000000000000B /* Date+Relative.swift */,
+				AA000000000000000000000C /* Logger.swift */,
+				AA000000000000000000000D /* String+Validation.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000074 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000000E /* AuthViewModel.swift */,
+				AA000000000000000000000F /* ComposeQuestionViewModel.swift */,
+				AA0000000000000000000010 /* FeedViewModel.swift */,
+				AA0000000000000000000027 /* NotificationsViewModel.swift */,
+				AA0000000000000000000011 /* ProfileViewModel.swift */,
+				AA0000000000000000000012 /* QuestionDetailViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000075 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000013 /* MainTabView.swift */,
+				AA0000000000000000000076 /* Auth */,
+				AA0000000000000000000077 /* Compose */,
+				AA0000000000000000000078 /* Feed */,
+				AA000000000000000000007C /* Notifications */,
+				AA0000000000000000000079 /* Profile */,
+				AA000000000000000000007A /* Question */,
+				AA000000000000000000007B /* Shared */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000076 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000014 /* AuthFlowView.swift */,
+				AA0000000000000000000015 /* ForgotPasswordView.swift */,
+				AA0000000000000000000016 /* LoginView.swift */,
+				AA0000000000000000000017 /* SignUpView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000077 /* Compose */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000018 /* ComposeQuestionView.swift */,
+			);
+			path = Compose;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000078 /* Feed */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000019 /* FeedView.swift */,
+				AA000000000000000000001A /* QuestionRowView.swift */,
+				AA0000000000000000000024 /* TagQuestionsView.swift */,
+			);
+			path = Feed;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000079 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000001B /* ProfileView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000007A /* Question */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000001C /* CommentComposerView.swift */,
+				AA000000000000000000001D /* CommentRowView.swift */,
+				AA000000000000000000001E /* QuestionDetailView.swift */,
+			);
+			path = Question;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000007B /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000001F /* EmptyStateView.swift */,
+				AA0000000000000000000020 /* ErrorView.swift */,
+				AA0000000000000000000021 /* LoadingView.swift */,
+				AA0000000000000000000022 /* VoteControlView.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000007C /* Notifications */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000028 /* NotificationsView.swift */,
+			);
+			path = Notifications;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5E1E56BF2F86344D00369B54 /* Askify */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E1E56E52F86345100369B54 /* Build configuration list for PBXNativeTarget "Askify" */;
+			buildPhases = (
+				5E1E56BC2F86344D00369B54 /* Sources */,
+				5E1E56BD2F86344D00369B54 /* Frameworks */,
+				5E1E56BE2F86344D00369B54 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Askify;
+			packageProductDependencies = (
+				AA0000000000000000000080 /* FirebaseCore */,
+				AA0000000000000000000081 /* FirebaseAuth */,
+				AA0000000000000000000082 /* FirebaseFirestore */,
+				AA0000000000000000000084 /* FirebaseAnalytics */,
+			);
+			productName = Askify;
+			productReference = 5E1E56C02F86344D00369B54 /* Askify.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5E1E56D02F86345100369B54 /* AskifyTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E1E56E82F86345100369B54 /* Build configuration list for PBXNativeTarget "AskifyTests" */;
+			buildPhases = (
+				5E1E56CD2F86345100369B54 /* Sources */,
+				5E1E56CE2F86345100369B54 /* Frameworks */,
+				5E1E56CF2F86345100369B54 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5E1E56D32F86345100369B54 /* PBXTargetDependency */,
+			);
+			name = AskifyTests;
+			productName = AskifyTests;
+			productReference = 5E1E56D12F86345100369B54 /* AskifyTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		5E1E56DA2F86345100369B54 /* AskifyUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E1E56EB2F86345100369B54 /* Build configuration list for PBXNativeTarget "AskifyUITests" */;
+			buildPhases = (
+				5E1E56D72F86345100369B54 /* Sources */,
+				5E1E56D82F86345100369B54 /* Frameworks */,
+				5E1E56D92F86345100369B54 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5E1E56DD2F86345100369B54 /* PBXTargetDependency */,
+			);
+			name = AskifyUITests;
+			productName = AskifyUITests;
+			productReference = 5E1E56DB2F86345100369B54 /* AskifyUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5E1E56B82F86344D00369B54 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1420;
+				LastUpgradeCheck = 1420;
+				TargetAttributes = {
+					5E1E56BF2F86344D00369B54 = {
+						CreatedOnToolsVersion = 14.2;
+					};
+					5E1E56D02F86345100369B54 = {
+						CreatedOnToolsVersion = 14.2;
+						TestTargetID = 5E1E56BF2F86344D00369B54;
+					};
+					5E1E56DA2F86345100369B54 = {
+						CreatedOnToolsVersion = 14.2;
+						TestTargetID = 5E1E56BF2F86344D00369B54;
+					};
+				};
+			};
+			buildConfigurationList = 5E1E56BB2F86344D00369B54 /* Build configuration list for PBXProject "Askify" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 5E1E56B72F86344D00369B54;
+			packageReferences = (
+				5E1E56EE2F86382600369B54 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			productRefGroup = 5E1E56C12F86344D00369B54 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5E1E56BF2F86344D00369B54 /* Askify */,
+				5E1E56D02F86345100369B54 /* AskifyTests */,
+				5E1E56DA2F86345100369B54 /* AskifyUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5E1E56BE2F86344D00369B54 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E1E56CC2F86345100369B54 /* Preview Assets.xcassets in Resources */,
+				5E1E56C82F86345100369B54 /* Assets.xcassets in Resources */,
+				229E9CE42F92ED7600B50F34 /* GoogleService-Info.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E1E56CF2F86345100369B54 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E1E56D92F86345100369B54 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5E1E56BC2F86344D00369B54 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000000000000000000008B /* NotificationsView.swift in Sources */,
+				AA000000000000000000008A /* NotificationsViewModel.swift in Sources */,
+				AA0000000000000000000089 /* NotificationService.swift in Sources */,
+				AA0000000000000000000088 /* AppNotification.swift in Sources */,
+				AA0000000000000000000070 /* TagQuestionsView.swift in Sources */,
+				AA0000000000000000000069 /* DebugSeedService.swift in Sources */,
+				AA0000000000000000000041 /* AppUser.swift in Sources */,
+				AA0000000000000000000042 /* Comment.swift in Sources */,
+				AA0000000000000000000043 /* Question.swift in Sources */,
+				AA0000000000000000000044 /* Vote.swift in Sources */,
+				AA0000000000000000000045 /* AuthService.swift in Sources */,
+				AA0000000000000000000046 /* CommentService.swift in Sources */,
+				AA0000000000000000000047 /* QuestionService.swift in Sources */,
+				AA0000000000000000000048 /* UserService.swift in Sources */,
+				AA0000000000000000000049 /* VoteService.swift in Sources */,
+				AA000000000000000000004A /* AppTheme.swift in Sources */,
+				AA000000000000000000004B /* Date+Relative.swift in Sources */,
+				AA000000000000000000004C /* Logger.swift in Sources */,
+				AA000000000000000000004D /* String+Validation.swift in Sources */,
+				AA000000000000000000004E /* AuthViewModel.swift in Sources */,
+				AA000000000000000000004F /* ComposeQuestionViewModel.swift in Sources */,
+				AA0000000000000000000050 /* FeedViewModel.swift in Sources */,
+				AA0000000000000000000051 /* ProfileViewModel.swift in Sources */,
+				AA0000000000000000000052 /* QuestionDetailViewModel.swift in Sources */,
+				AA0000000000000000000053 /* MainTabView.swift in Sources */,
+				AA0000000000000000000054 /* AuthFlowView.swift in Sources */,
+				AA0000000000000000000055 /* ForgotPasswordView.swift in Sources */,
+				AA0000000000000000000056 /* LoginView.swift in Sources */,
+				AA0000000000000000000057 /* SignUpView.swift in Sources */,
+				AA0000000000000000000058 /* ComposeQuestionView.swift in Sources */,
+				AA0000000000000000000059 /* FeedView.swift in Sources */,
+				AA000000000000000000005A /* QuestionRowView.swift in Sources */,
+				AA000000000000000000005B /* ProfileView.swift in Sources */,
+				AA000000000000000000005C /* CommentComposerView.swift in Sources */,
+				AA000000000000000000005D /* CommentRowView.swift in Sources */,
+				AA000000000000000000005E /* QuestionDetailView.swift in Sources */,
+				AA000000000000000000005F /* EmptyStateView.swift in Sources */,
+				AA0000000000000000000060 /* ErrorView.swift in Sources */,
+				AA0000000000000000000061 /* LoadingView.swift in Sources */,
+				AA0000000000000000000062 /* VoteControlView.swift in Sources */,
+				5E1E56C62F86344D00369B54 /* ContentView.swift in Sources */,
+				5E1E56C42F86344D00369B54 /* AskifyApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E1E56CD2F86345100369B54 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E1E56D62F86345100369B54 /* AskifyTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E1E56D72F86345100369B54 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E1E56E02F86345100369B54 /* AskifyUITests.swift in Sources */,
+				5E1E56E22F86345100369B54 /* AskifyUITestsLaunchTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5E1E56D32F86345100369B54 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5E1E56BF2F86344D00369B54 /* Askify */;
+			targetProxy = 5E1E56D22F86345100369B54 /* PBXContainerItemProxy */;
+		};
+		5E1E56DD2F86345100369B54 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5E1E56BF2F86344D00369B54 /* Askify */;
+			targetProxy = 5E1E56DC2F86345100369B54 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5E1E56E32F86345100369B54 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5E1E56E42F86345100369B54 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		5E1E56E62F86345100369B54 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Askify/Askify.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Askify/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 12.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Askify;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		5E1E56E72F86345100369B54 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Askify/Askify.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Askify/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 12.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Askify;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		5E1E56E92F86345100369B54 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MACOSX_DEPLOYMENT_TARGET = 12.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.AskifyTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Askify.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Askify";
+			};
+			name = Debug;
+		};
+		5E1E56EA2F86345100369B54 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MACOSX_DEPLOYMENT_TARGET = 12.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.AskifyTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Askify.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Askify";
+			};
+			name = Release;
+		};
+		5E1E56EC2F86345100369B54 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MACOSX_DEPLOYMENT_TARGET = 12.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.AskifyUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Askify;
+			};
+			name = Debug;
+		};
+		5E1E56ED2F86345100369B54 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MACOSX_DEPLOYMENT_TARGET = 12.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.AskifyUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Askify;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5E1E56BB2F86344D00369B54 /* Build configuration list for PBXProject "Askify" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E1E56E32F86345100369B54 /* Debug */,
+				5E1E56E42F86345100369B54 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5E1E56E52F86345100369B54 /* Build configuration list for PBXNativeTarget "Askify" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E1E56E62F86345100369B54 /* Debug */,
+				5E1E56E72F86345100369B54 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5E1E56E82F86345100369B54 /* Build configuration list for PBXNativeTarget "AskifyTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E1E56E92F86345100369B54 /* Debug */,
+				5E1E56EA2F86345100369B54 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5E1E56EB2F86345100369B54 /* Build configuration list for PBXNativeTarget "AskifyUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E1E56EC2F86345100369B54 /* Debug */,
+				5E1E56ED2F86345100369B54 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5E1E56EE2F86382600369B54 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = exactVersion;
+				version = 12.12.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AA0000000000000000000080 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E1E56EE2F86382600369B54 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		AA0000000000000000000081 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E1E56EE2F86382600369B54 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		AA0000000000000000000082 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E1E56EE2F86382600369B54 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		AA0000000000000000000084 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E1E56EE2F86382600369B54 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 5E1E56B82F86344D00369B54 /* Project object */;
+}
